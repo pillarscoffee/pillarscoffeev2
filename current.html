@@ -83,7 +83,7 @@
       '<div class="pcard__origin">'+esc(b.origin)+'</div>' +
       '<div class="pcard__notes">'+esc(b.notes)+'</div>' +
       '<div class="pcard__foot">' +
-        '<div><div class="pcard__price">$'+b.price+'</div><div class="pcard__weight">'+esc(b.weight)+'</div></div>' +
+        '<div><div class="pcard__price">$'+b.price+'</div><div class="pcard__weight">'+esc(b.weight)+(id==="christmas-2026-gift-set"?' · Free delivery':'')+'</div></div>' +
         '<span class="tlink">Find out more</span>' +
       '</div></a>';
   }
@@ -95,7 +95,7 @@
 
   fetch("/api/stock")
     .then(function(r){ return r.json(); })
-    .then(function(d){ remaining=(d && d.remaining)||{};show((d && d.available)||[]); })
+    .then(function(d){ remaining=(d && d.remaining)||{};var ids=(d && d.available)||[]; if(ids.indexOf("christmas-2026-gift-set")!==-1) ids=["christmas-2026-gift-set"].concat(ids.filter(function(x){return x!=="christmas-2026-gift-set";})); show(ids); })
     .catch(function(){
       // Don't advertise unverified stock as available.
       show([]);

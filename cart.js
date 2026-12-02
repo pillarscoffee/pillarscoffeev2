@@ -40,7 +40,7 @@
   function canIncrease(id, existingQty) {
     var n=left(id);
     if (n !== null && existingQty >= n) {
-      alert(n===0 ? "This coffee has sold out." : "Only " + n + " bag(s) left. Please reduce your quantity.");
+      alert(n===0 ? "This coffee has sold out." : "Only " + n + (id === "christmas-2026-gift-set" ? " gift box(es) left. Please reduce your quantity." : " bag(s) left. Please reduce your quantity."));
       return false;
     }
     return true;
@@ -58,7 +58,7 @@
     }, 0);
   }
   function deliveryFee() {
-    return totalQty() >= FREE_DELIVERY_MIN_QTY ? 0 : DELIVERY_FEE;
+    return (totalQty() >= FREE_DELIVERY_MIN_QTY || cart.some(function (i) { return i.id === "christmas-2026-gift-set" && i.qty > 0; })) ? 0 : DELIVERY_FEE;
   }
   function find(id) {
     for (var i = 0; i < cart.length; i++) if (cart[i].id === id) return cart[i];
@@ -214,7 +214,7 @@
     var feeLabel = fee === 0 ? "FREE" : money(fee);
     var hint =
       fee === 0
-        ? "Free delivery applied (2 or more bags)"
+        ? "Free delivery applied"
         : "Add 1 more bag for free delivery";
 
     elFoot.innerHTML =
@@ -226,7 +226,7 @@
       "</div>" +
       '<p class="cart-tot__hint">' + hint + "</p>" +
       '<a href="/checkout.html" class="btn btn--solid btn--full">Checkout</a>' +
-      '<p class="cart-tot__note">Standard Delivery &middot; 1 to 4 working days. $3.50, waived on 2 bags or more.</p>';
+      '<p class="cart-tot__note">Standard Delivery &middot; 1 to 4 working days. $3.50, free for 2 or more bags or a Christmas Gift Set.</p>';
 
     // wire qty buttons
     Array.prototype.forEach.call(elItems.querySelectorAll("[data-inc]"), function (b) {
@@ -315,9 +315,11 @@
             b.disabled = false;
             b.textContent = "Add to Bag";
             var n = left(id);
-            setStockNote(b, n!==null && n<=3 ? ("Only " + n + " bag(s) left. " + IN_STOCK_NOTE) : IN_STOCK_NOTE);
+            var isGift = id === "christmas-2026-gift-set";
+            var note = isGift ? "Complimentary delivery within Singapore, 1 to 4 working days." : IN_STOCK_NOTE;
+            setStockNote(b, n!==null && n<=3 ? ("Only " + n + (isGift ? " gift box(es) left. " : " bag(s) left. ") + note) : note);
           } else {
-            showCheckAvailability(b, OUT_OF_STOCK_NOTE);
+            showCheckAvailability(b, id === "christmas-2026-gift-set" ? "This seasonal gift set is currently unavailable. DM us on @pillars.sg to check availability." : OUT_OF_STOCK_NOTE);
           }
         });
       })

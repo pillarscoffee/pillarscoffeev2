@@ -1,0 +1,47 @@
+/* Pillars Christmas 2026: intentionally isolated seasonal styles. */
+.seasonal-home .season-hero{padding-top:72px;background:#e8d9ca;position:relative;}
+.season-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;align-items:stretch;}
+.season-track::-webkit-scrollbar{display:none;}
+.season-slide{flex:0 0 100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always;position:relative;}
+.season-christmas{aspect-ratio:1633/917;display:flex;align-items:center;justify-content:center;}
+.season-art{width:100%;height:auto;display:block;}
+.season-shop.btn{position:absolute;left:20.7%;top:54%;transform:translateX(-50%);background:#70251f;color:#fff;border:1px solid #70251f;padding:clamp(8px,1vw,17px) clamp(18px,3vw,52px);font-size:clamp(10px,1.02vw,16px);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;}
+.season-shop.btn:hover{background:#4b1816;border-color:#4b1816;}
+.season-mobile-copy{display:none;}
+.season-track .hero{min-height:0;height:auto;padding-bottom:80px;}
+.season-controls{display:flex;align-items:center;justify-content:center;gap:13px;padding:12px;background:var(--bg);}
+.season-controls button{font:inherit;border:1px solid #bdb5ac;background:transparent;color:#292522;width:36px;height:36px;border-radius:50%;cursor:pointer;display:grid;place-items:center;}
+.season-controls .season-dot{width:12px;height:12px;border:1px solid #75675b;}
+.season-controls .season-dot[aria-current="true"]{background:#70251f;border-color:#70251f;}
+.season-controls button:focus-visible,.season-shop:focus-visible,.gift-thumbs button:focus-visible{outline:2px solid #70251f;outline-offset:4px;}
+.gift-page{padding-top:72px;}
+.gift-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;}
+.gift-gallery{position:sticky;top:72px;background:#f0e9e2;min-width:0;}
+.gift-photo{width:100%;height: min(70svh, 760px);object-fit:contain;display:block;}
+.gift-thumbs{display:flex;justify-content:center;gap:12px;padding:16px;}
+.gift-thumbs button{width:76px;height:88px;padding:3px;background:transparent;border:1px solid transparent;cursor:pointer;}
+.gift-thumbs button[aria-pressed="true"]{border-color:#872d28;}
+.gift-thumbs img{width:100%;height:100%;object-fit:cover;display:block;}
+.gift-panel{padding-top:52px;}
+.gift-panel .bean__back{margin-bottom:24px;}
+.gift-eyebrow{color:#872d28;margin-bottom:14px;}
+.gift-panel .bean__title{color:#233e36;}
+.gift-panel .bean__notes{margin-bottom:22px;}
+.gift-price{display:flex;gap:14px;align-items:baseline;flex-wrap:wrap;margin-bottom:12px;color:#872d28;}
+.gift-price strong{font-size:2rem;}.gift-price span{font-size:.9rem;}
+.gift-order{background:transparent;border:0;padding:0;margin-bottom:32px;}
+.gift-order .btn--solid{background:#872d28;border-color:#872d28;}.gift-order .btn--solid:hover{background:#60221d;}
+.gift-inside{background:#efe7df;border-top:2px solid #872d28;padding:26px;margin-bottom:20px;}
+.gift-blend{padding:18px 0;border-bottom:1px solid #d9c9bc;}.gift-blend h2{font-size:1.12rem;color:#233e36;line-height:1.35;margin:0 0 8px;}.gift-blend span{float:right;font-size:.83rem;color:#872d28;margin-left:12px;}.gift-blend p{font-size:.84rem;color:#60564e;margin-top:4px;}.gift-blend .gift-tasting{font-weight:600;color:#872d28;}.gift-extra,.gift-season-note{font-size:.86rem;color:#60564e;margin-top:18px;}
+@media(max-width:760px){
+  .season-christmas{aspect-ratio:auto;display:flex;flex-direction:column;justify-content:flex-start;background:#eee1d4;padding-bottom:24px;}
+  .season-art{width:100%;aspect-ratio:1.08;object-fit:cover;object-position:right center;height:auto;max-height:400px;}
+  .season-mobile-copy{display:block;text-align:center;padding:18px 18px 8px;color:#233e36;}
+  .season-mobile-copy .eyebrow{color:#872d28;justify-content:center;}
+  .season-mobile-copy h2{font-weight:500;font-size:1.8rem;line-height:1.15;margin:6px 0;}
+  .season-mobile-copy p{font-size:.85rem;}.season-mobile-copy strong{display:block;margin-top:7px;color:#872d28;font-size:.95rem;}
+  .season-shop.btn{position:static;transform:none;margin-top:8px;padding:12px 30px;font-size:12px;}
+  .season-track .hero{padding-bottom:32px;}.season-track .hero__title{font-size:clamp(2.2rem,8vw,3.8rem);}
+  .gift-layout{grid-template-columns:1fr;}.gift-gallery{position:static;}.gift-photo{height:auto;max-height:70svh;object-fit:contain;aspect-ratio:3/4;}.gift-thumbs{padding:10px;}.gift-thumbs button{width:60px;height:70px;}.gift-panel{padding:34px 24px 56px;}.gift-inside{padding:20px;}
+}
+@media(prefers-reduced-motion:reduce){.season-track{scroll-behavior:auto;}.season-track .hero__inner{transition:none;}}

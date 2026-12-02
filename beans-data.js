@@ -7,6 +7,7 @@
 // is added to the portfolio (keep it in sync with functions/_catalog.js).
 
 window.PILLARS_BEANS = {
+  "christmas-2026-gift-set": { name: "Christmas Gift Set", type: "Christmas 2026 · Omni Roast", origin: "Two festive blends", notes: "Omni roasted · Espresso & Filter", price: 48, weight: "2 × 150g", drawn: "images/beans/christmas-2026-gift-set.jpg", photo: "images/beans/christmas-2026-gift-set.jpg" },
   "gargari-guitity": { name: "Gargari Guitity", type: "Espresso", origin: "Yirgacheffe, Ethiopia", notes: "White Floral · Bergamot · Red Apple", price: 26, weight: "200g", drawn: "images/drawn-gargari-guitity.jpg", photo: "images/beans/gargari-guitity.jpg" },
   "arsi-dew": { name: "Arsi Dew", type: "Espresso", origin: "Mewa, Nensebo, Ethiopia", notes: "White Floral · Tangerine · Bright Citrus", price: 26, weight: "200g", drawn: "images/drawn-arsi-dew.jpg", photo: "images/beans/arsi-dew.jpg" },
   "sitio-yamava":       { name: "Sitio Yamava",       type: "Espresso", origin: "Alta Mogiana, Brazil",         notes: "Hazelnut · Milk Chocolate · Brown Sugar",   price: 19, weight: "200g", drawn: "images/drawn-sitio-yamava.jpg",       photo: "images/beans/sitio-yamava.jpg" },
