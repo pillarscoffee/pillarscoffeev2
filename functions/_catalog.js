@@ -16,6 +16,7 @@
 // Prices are in whole SGD dollars here, converted to cents where money math happens.
 
 export const CATALOG = {
+  "christmas-2026-gift-set": { name: "Christmas Gift Set", type: "Christmas 2026 · Omni Roast", origin: "Two festive blends", notes: "Omni roasted · Espresso & Filter", price: 48, weight: "2 × 150g", drawn: "images/beans/christmas-2026-gift-set.jpg", freeDelivery: true },
   // --- Espresso ---
   "sitio-yamava":       { name: "Sitio Yamava",        price: 19, weight: "200g", type: "Espresso", origin: "Alta Mogiana, Brazil",             notes: "Hazelnut · Milk Chocolate · Brown Sugar", drawn: "images/drawn-sitio-yamava.jpg" },
   "fazenda-sertao":     { name: "Fazenda Sertao",      price: 19, weight: "200g", type: "Espresso", origin: "Carmo de Minas, Brazil",           notes: "Hazelnut · Red Plums · Molasses",         drawn: "images/drawn-fazenda-sertao.jpg" },
