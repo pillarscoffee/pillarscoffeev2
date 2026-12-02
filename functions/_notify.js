@@ -57,9 +57,11 @@ export async function sendTelegram(env, order) {
       : "";
 
   const pickup = isPickup(order);
+  const gift = items.some(i => i.id === "christmas-2026-gift-set");
   const text =
     "NEW PAID ORDER  " + esc(order.order_no) +
-    (pickup ? "   [SELF-PICKUP]" : "") + "\n" +
+    (pickup ? "   [SELF-PICKUP]" : "") + (gift ? "   [CHRISTMAS PRE-ORDER]" : "") + "\n" +
+    (gift ? (pickup ? "Notify customer when ready for collection.\n" : "Dispatch entire order by 15 December 2026.\n") : "") +
     "----------------------------------------\n" +
     itemsLines(items) + "\n" +
     "----------------------------------------\n" +
@@ -102,6 +104,9 @@ export async function sendOrderConfirmation(env, order) {
   const replyTo = env.ORDER_REPLY_TO || DEFAULT_REPLY_TO;
   const items = JSON.parse(order.items_json || "[]");
 
+  const gift = items.some(i => i.id === "christmas-2026-gift-set");
+  const giftMessage = isPickup(order) ? "Thank you for your Christmas pre-order. We have received your payment and will let you know when your order is ready for collection." : "Thank you for your Christmas pre-order. We have received your payment. Your order will be dispatched together by 15 December 2026.";
+
   const rows = items
     .map(function (i) {
       return (
@@ -118,7 +123,7 @@ export async function sendOrderConfirmation(env, order) {
     '<div style="font-family:Arial,Helvetica,sans-serif;max-width:560px;margin:0 auto;color:#1c1c1a;">' +
       '<h1 style="font-size:22px;letter-spacing:2px;">PILLARS COFFEE</h1>' +
       '<p>Hi ' + htmlSafe(order.customer_name) + ',</p>' +
-      (isPickup(order)
+      (gift ? "<p>" + giftMessage + "</p>" : isPickup(order)
         ? '<p>Thank you for your order. We have received your payment. Your beans will be packed fresh and ready for collection at our counter. We will let you know when they are ready.</p>'
         : '<p>Thank you for your order. We have received your payment and your beans will be packed fresh and delivered in 1 to 4 working days.</p>') +
       '<p style="color:#888;font-size:13px;">Order reference: <b>' + esc(order.order_no) + '</b></p>' +
@@ -130,12 +135,12 @@ export async function sendOrderConfirmation(env, order) {
         '<tr><td style="padding:8px 0;font-weight:bold;border-top:2px solid #1c1c1a;">Total</td><td style="padding:8px 0;text-align:right;font-weight:bold;border-top:2px solid #1c1c1a;">$' + dollars(order.total_cents) + ' ' + order.currency + '</td></tr>' +
       '</table>' +
       '<p style="font-size:14px;"><b>' + (isPickup(order) ? "Collect at" : "Delivery to") + '</b><br>' + htmlSafe(order.address).replace(/\n/g, "<br>") + '</p>' +
-      '<p style="color:#888;font-size:12px;margin-top:28px;">Every Pillars bag ships blank. Draw on it, keep it, or gift it. Questions? Just reply to this email.</p>' +
+      '<p style="color:#888;font-size:12px;margin-top:28px;">' + (gift ? "" : "Every Pillars bag ships blank. Draw on it, keep it, or gift it. ") + 'Questions? Just reply to this email.</p>' +
     '</div>';
 
   const text =
     "PILLARS COFFEE\n\nHi " + esc(order.customer_name) + ",\n\n" +
-    (isPickup(order)
+    (gift ? giftMessage + "\n\n" : isPickup(order)
       ? "Thank you for your order. We have received your payment. Your beans will be ready for collection at our counter.\n\n"
       : "Thank you for your order. We have received your payment and your beans will be delivered in 1 to 4 working days.\n\n") +
     "Order reference: " + esc(order.order_no) + "\n\n" +
