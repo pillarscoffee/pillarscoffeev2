@@ -56,7 +56,7 @@
 </footer>
 
 <script src="script.js"></script>
-<script src="cart.js"></script>
+<script src="cart.js?v=christmaspreorder2026"></script>
 <script>
 (function () {
   var ref = new URLSearchParams(window.location.search).get("ref") || "";
@@ -81,13 +81,14 @@
   function confirmed() {
     eyebrow.textContent = "Payment Confirmed";
     heading.textContent = "Thank you.";
+    var gift = !!(stashed && stashed.data && Array.isArray(stashed.data.content_ids) && stashed.data.content_ids.indexOf("christmas-2026-gift-set") !== -1);
     if (stashed && stashed.fulfilment === "pickup") {
       var loc = typeof stashed.pickup_label === "string" ? stashed.pickup_label.trim() : "";
       line.textContent = "Your payment is confirmed. We'll email your order details shortly. " +
         "We'll also let you know when your beans are ready for collection" + (loc ? " at " + loc : "") + ".";
     } else if (stashed && stashed.fulfilment === "delivery") {
       line.textContent = "Your payment is confirmed. We'll email your order details shortly. " +
-        "Your beans will be packed fresh and delivered in 1 to 4 working days.";
+        (gift ? "Your Christmas pre-order will be dispatched together by 15 December 2026." : "Your beans will be packed fresh and delivered in 1 to 4 working days.");
     } else {
       line.textContent = "Your payment is confirmed. We'll email your order details shortly.";
     }

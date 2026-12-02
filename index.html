@@ -37,8 +37,8 @@
   <div class="season-track" id="seasonTrack" tabindex="0" aria-label="Swipe or use arrow keys to change slides">
     <div class="season-slide season-christmas" aria-label="Christmas 2026">
       <img class="season-art" src="images/christmas-2026-hero.jpg" width="1633" height="917" alt="2026 Christmas Gift Set. A seasonal selection for coffee lovers. $48 with free delivery.">
-      <div class="season-mobile-copy"><div class="eyebrow">Christmas 2026</div><h2>Christmas Gift Set</h2><p>A seasonal selection for coffee lovers.</p><strong>$48 · FREE DELIVERY</strong></div>
-      <a class="season-shop btn" href="beans/christmas-2026-gift-set.html">Shop Now</a>
+      <div class="season-mobile-copy"><div class="eyebrow">Christmas 2026</div><h2>Christmas Gift Set</h2><p>A seasonal selection for coffee lovers.</p><strong>$48 · FREE DELIVERY</strong><p>Dispatch by 15 December 2026.</p></div>
+      <a class="season-shop btn" href="beans/christmas-2026-gift-set.html">Pre-order Now</a>
     </div>
     <header class="hero season-slide" aria-label="Pillars Coffee at Solaris">
   <div class="hero__bg" style="background-image:url('images/hero.jpg')"></div>
@@ -136,7 +136,7 @@
   </div>
 </footer>
 <script src="script.js"></script>
-<script src="cart.js?v=christmas2026"></script>
+<script src="cart.js?v=christmaspreorder2026"></script>
 <script src="beans-data.js"></script>
 <script>
 (function(){
@@ -158,7 +158,7 @@
       '<div class="pcard__type">'+esc(b.type)+((id==="anaya-estate"||id==="quebraditas")?'<span class="popular">Popular</span>':'')+((remaining[id]!=null && remaining[id]<=3)?'<span class="lowstock">Only '+remaining[id]+' left</span>':'')+'</div>' +
       '<div class="pcard__name">'+esc(b.name)+'</div>' +
       '<div class="pcard__origin">'+esc(b.origin)+'</div>' +
-      '<div class="pcard__notes">'+esc(b.notes)+'</div>' +
+      '<div class="pcard__notes">'+esc(b.notes)+(id==="christmas-2026-gift-set"?'<br>Pre-order · Dispatch by 15 December':'')+'</div>' +
       '<div class="pcard__foot">' +
         '<div><div class="pcard__price">$'+b.price+'</div><div class="pcard__weight">'+esc(b.weight)+(id==="christmas-2026-gift-set"?' · Free delivery':'')+'</div></div>' +
         '<span class="tlink">Find out more</span>' +

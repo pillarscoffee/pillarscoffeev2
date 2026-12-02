@@ -123,7 +123,7 @@
 </footer>
 
 <script src="script.js"></script>
-<script src="cart.js?v=christmas2026"></script>
+<script src="cart.js?v=christmaspreorder2026"></script>
 <script>
 (function () {
   function money(n) { return "$" + n.toFixed(2); }
@@ -169,7 +169,7 @@
   }
   function updatePickupNote() {
     var l = currentLocation();
-    pickupNote.textContent = l ? l.note : "";
+    pickupNote.textContent = (l ? l.note : "") + (window.PillarsCart.get().some(function(i){return i.id === "christmas-2026-gift-set";}) ? " Christmas pre-order: we will notify you when your order is ready for collection." : "");
   }
   locationSel.addEventListener("change", updatePickupNote);
 
@@ -192,16 +192,20 @@
 
   function renderSummary() {
     cart = window.PillarsCart.get();
+    var gift = cart.some(function(i){return i.id === "christmas-2026-gift-set";});
+    deliveryNote.textContent = gift ? "Christmas pre-order: your order will be dispatched together by 15 December 2026. Free delivery." : "Standard Delivery · 1 to 4 working days. $3.50, free for 2 or more bags or a Christmas Gift Set.";
+    updatePickupNote();
     if (!cart.length) {
       itemsEl.innerHTML = '<p class="cart-empty">Your bag is empty.</p>';
       totalsEl.innerHTML = '<a href="/beans.html" class="btn btn--line btn--full">Shop Coffee</a>';
       form.style.display = "none";
       return;
     }
+    form.style.display = "";
     itemsEl.innerHTML = cart.map(function (i) {
       return '<div class="co__item">' +
         '<div><div class="co__item-name">' + esc(i.name) + '</div>' +
-        '<div class="co__item-meta">' + esc(i.weight) + ' &middot; Qty ' + i.qty + '</div></div>' +
+        '<div class="co__item-meta">' + esc(i.weight) + ' &middot; Qty ' + i.qty + (i.id === "christmas-2026-gift-set" ? " · Pre-order" : "") + '</div></div>' +
         '<div class="co__item-sum">' + money(i.price * i.qty) + '</div></div>';
     }).join("");
 
@@ -215,6 +219,7 @@
       '<div class="co__trow co__trow--grand"><span>Total</span><span>' + money(sub + fee) + '</span></div>';
   }
   renderSummary();
+  window.addEventListener("pillars:cart-change", renderSummary);
 
   // Meta InitiateCheckout — fires once when the checkout page is opened.
   // Consent-gated via PillarsTrack (no-op if the visitor opted out).
