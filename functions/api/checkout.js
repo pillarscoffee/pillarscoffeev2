@@ -97,6 +97,7 @@ export async function onRequestPost(context) {
     catch (e) { return json({ error: "Stock is temporarily unavailable. Please try again shortly." }, 503); }
     const requested = new Map();
     let subtotalCents = 0, totalQty = 0;
+    let hasFreeDeliveryProduct = false;
     const items = [];
     for (const line of cart) {
       const p = getProduct(line && line.id);
@@ -116,13 +117,14 @@ export async function onRequestPost(context) {
       const unit = Math.round(p.price * 100);
       subtotalCents += unit * qty;
       totalQty += qty;
+      if (p.freeDelivery === true) hasFreeDeliveryProduct = true;
       items.push({ id: line.id, name: p.name, weight: p.weight, qty: qty, unit_cents: unit, line_cents: unit * qty });
     }
 
     // Pickup never has a delivery fee. Delivery keeps the $3.50 rule (free on 2+ bags).
     const deliveryCents = fulfilment === "pickup"
       ? 0
-      : (totalQty >= FREE_DELIVERY_MIN_QTY ? 0 : DELIVERY_FEE_CENTS);
+      : ((hasFreeDeliveryProduct || totalQty >= FREE_DELIVERY_MIN_QTY) ? 0 : DELIVERY_FEE_CENTS);
     const totalCents = subtotalCents + deliveryCents;
     const amountStr = (totalCents / 100).toFixed(2);
 
