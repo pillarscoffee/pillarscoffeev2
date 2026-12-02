@@ -124,7 +124,7 @@
     <div id="view-stock" style="display:none;">
       <h1>Stock</h1>
       <p class="sub">Switch a bean ON to make it buyable and show it in the homepage carousel. The order you switch them ON sets the carousel order (1, 2, 3...). Switch OFF and the beans page shows "Check availability" linking to Instagram.</p>
-      <p class="sub" style="margin-bottom:16px;">Bags left: blank = untracked, 0 = sold out. For limited stock, enter the bags ready to sell and press Save.</p>
+      <p class="sub" style="margin-bottom:16px;">Quantity left: blank = untracked, 0 = sold out. Enter bags for coffee or complete boxes for the Christmas Gift Set, then press Save.</p>
       <div id="stockList"></div>
     </div>
 
@@ -346,7 +346,7 @@
           '<div class="srow__meta">'+esc(b.type)+' · $'+b.price+' · '+esc(b.weight)+
             (b.available && b.quantity===0 ? ' · <span class="warn">Sold out</span>' : '')+'</div>' +
         '</div>' +
-        '<div class="srow__qty"><label for="q_'+esc(b.id)+'">Bags left</label>'+
+        '<div class="srow__qty"><label for="q_'+esc(b.id)+'">Qty left</label>'+
           '<input type="number" min="0" max="9999" step="1" id="q_'+esc(b.id)+'" placeholder="—" value="'+(b.quantity==null?'':b.quantity)+'" title="Blank = not tracked">'+
           '<button class="btn btn--line small" data-save-qty="'+esc(b.id)+'">Save</button></div>' +
         '<label class="sw"><input type="checkbox" data-bean="'+esc(b.id)+'" '+(b.available?"checked":"")+'><span class="sw__track"></span></label>' +
