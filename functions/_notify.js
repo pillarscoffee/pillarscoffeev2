@@ -60,8 +60,8 @@ export async function sendTelegram(env, order) {
   const gift = items.some(i => i.id === "christmas-2026-gift-set");
   const text =
     "NEW PAID ORDER  " + esc(order.order_no) +
-    (pickup ? "   [SELF-PICKUP]" : "") + (gift ? "   [CHRISTMAS PRE-ORDER]" : "") + "\n" +
-    (gift ? (pickup ? "Notify customer when ready for collection.\n" : "Dispatch entire order by 15 December 2026.\n") : "") +
+    (pickup ? "   [SELF-PICKUP]" : "") + (gift ? "   [CHRISTMAS GIFT SET]" : "") + "\n" +
+    (gift ? (pickup ? "Notify customer when ready for collection.\n" : "Standard delivery: 1 to 4 working days.\n") : "") +
     "----------------------------------------\n" +
     itemsLines(items) + "\n" +
     "----------------------------------------\n" +
@@ -105,7 +105,7 @@ export async function sendOrderConfirmation(env, order) {
   const items = JSON.parse(order.items_json || "[]");
 
   const gift = items.some(i => i.id === "christmas-2026-gift-set");
-  const giftMessage = isPickup(order) ? "Thank you for your Christmas pre-order. We have received your payment and will let you know when your order is ready for collection." : "Thank you for your Christmas pre-order. We have received your payment. Your order will be dispatched together by 15 December 2026.";
+  const giftMessage = isPickup(order) ? "Thank you for your order. We have received your payment and will let you know when your order is ready for collection." : "Thank you for your order. We have received your payment. Your order will be delivered in 1 to 4 working days.";
 
   const rows = items
     .map(function (i) {
@@ -189,7 +189,7 @@ export async function sendShippedEmail(env, order) {
   const from = env.ORDER_FROM_EMAIL || DEFAULT_FROM;
   const replyTo = env.ORDER_REPLY_TO || DEFAULT_REPLY_TO;
 
-  const carrierNames = { jt: "J&T Express", singpost: "SingPost", other: "Other courier" };
+  const carrierNames = { jt: "J&T Express", singpost: "SingPost", spx: "SPX Express", other: "Other courier" };
   const carrier = carrierNames[order.tracking_carrier] || "Courier";
   const number = String(order.tracking_number || "").trim();
   const url = String(order.tracking_url || "").trim();

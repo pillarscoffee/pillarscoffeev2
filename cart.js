@@ -227,7 +227,7 @@
       "</div>" +
       '<p class="cart-tot__hint">' + hint + "</p>" +
       '<a href="/checkout.html" class="btn btn--solid btn--full">Checkout</a>' +
-      '<p class="cart-tot__note">' + (cart.some(function(i){return i.id === "christmas-2026-gift-set";}) ? "Christmas pre-order. Your order will be dispatched together by 15 December 2026. Free delivery." : "Standard Delivery &middot; 1 to 4 working days. $3.50, free for 2 or more bags or a Christmas Gift Set.") + "</p>";
+      '<p class="cart-tot__note">' + (cart.some(function(i){return i.id === "christmas-2026-gift-set";}) ? "Complimentary Singapore delivery · 1 to 4 working days." : "Standard Delivery &middot; 1 to 4 working days. $3.50, free for 2 or more bags or a Christmas Gift Set.") + "</p>";
 
     // wire qty buttons
     Array.prototype.forEach.call(elItems.querySelectorAll("[data-inc]"), function (b) {
@@ -315,9 +315,9 @@
           if (inStock[id]) {
             b.disabled = false;
             var isGift = id === "christmas-2026-gift-set";
-            b.textContent = isGift ? "Pre-order Now" : "Add to Bag";
+            b.textContent = "Add to Bag";
             var n = left(id);
-            var note = isGift ? "Complimentary Singapore delivery. Dispatch by 15 December 2026." : IN_STOCK_NOTE;
+            var note = isGift ? "Complimentary Singapore delivery · 1 to 4 working days." : IN_STOCK_NOTE;
             setStockNote(b, n!==null && n<=3 ? ("Only " + n + (isGift ? " gift box(es) left. " : " bag(s) left. ") + note) : note);
           } else {
             showCheckAvailability(b, id === "christmas-2026-gift-set" ? "This seasonal gift set is currently unavailable. DM us on @pillars.sg to check availability." : OUT_OF_STOCK_NOTE);

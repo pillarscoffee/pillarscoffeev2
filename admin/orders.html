@@ -204,7 +204,7 @@
             ' <button class="btn btn--line small" data-act="resend_pickup" data-no="'+esc(o.order_no)+'">Resend collection email</button>' + refundBtn;
         } else {
           actions =
-            '<select class="track" id="carrier_'+esc(o.order_no)+'" aria-label="Courier"><option value="jt">J&T Express</option><option value="singpost">SingPost</option><option value="other">Other courier</option></select>' +
+            '<select class="track" id="carrier_'+esc(o.order_no)+'" aria-label="Courier"><option value="jt">J&T Express</option><option value="singpost">SingPost</option><option value="spx">SPX Express</option><option value="other">Other courier</option></select>' +
             '<input class="track" placeholder="Tracking number" id="t_'+esc(o.order_no)+'" autocomplete="off">' +
             '<input class="track" placeholder="Other courier HTTPS tracking page" id="url_'+esc(o.order_no)+'" style="display:none;min-width:240px;">' +
             '<button class="btn small" data-act="shipped" data-no="'+esc(o.order_no)+'">Mark shipped + email</button>' + refundBtn;
@@ -213,7 +213,7 @@
         if(o.fulfilment==="pickup"){
           actions = '<span class="muted">Collected '+when(o.shipped_at)+'</span>' + refundBtn;
         } else {
-          var carrierNames={jt:"J&T Express",singpost:"SingPost",other:"Other courier"};
+          var carrierNames={jt:"J&T Express",singpost:"SingPost",spx:"SPX Express",other:"Other courier"};
           var courierText=(o.tracking_number ? ' · '+esc(carrierNames[o.tracking_carrier]||'Courier')+' '+esc(o.tracking_number) : '');
           var link=(o.tracking_url && /^https:\/\//i.test(o.tracking_url)) ? ' · <a href="'+esc(o.tracking_url)+'" target="_blank" rel="noopener">tracking page</a>' : '';
           actions = '<span class="muted">Shipped '+when(o.shipped_at)+courierText+link+'</span>' +

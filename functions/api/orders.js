@@ -58,6 +58,7 @@ export async function onRequestPost(context) {
   const carrierPages = {
     jt: "https://www.jtexpress.sg/trackmyparcel",
     singpost: "https://www.singpost.com/track-items",
+    spx: "https://spx.sg/en",
   };
   const trackingCarrier = String(body.tracking_carrier || "").trim();
   const trackingNumber = String(body.tracking_number || "").trim();
@@ -191,7 +192,7 @@ export async function onRequestPost(context) {
   if (action === "shipped") {
     if (order.fulfilment === "pickup") return json({ error: "Pickup orders cannot be shipped. Mark collected instead." }, 400);
     if (order.status !== "packed") return json({ error: "Mark this order packed before shipping." }, 400);
-    if (!["jt", "singpost", "other"].includes(trackingCarrier)) return json({ error: "Select a courier." }, 400);
+    if (!["jt", "singpost", "spx", "other"].includes(trackingCarrier)) return json({ error: "Select a courier." }, 400);
     if (!/^[A-Za-z0-9][A-Za-z0-9 -]{3,49}$/.test(trackingNumber)) {
       return json({ error: "Enter a valid tracking number (4–50 characters)." }, 400);
     }
